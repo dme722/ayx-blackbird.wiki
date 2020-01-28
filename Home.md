@@ -5,6 +5,6 @@ Table of Contents:
 - [Using the Dev Tools](https://github.com/dme722/ayx-blackbird/wiki/Using-the-Dev-Tools)
 - [Packaging a YXI](https://github.com/dme722/ayx-blackbird/wiki/Packaging-a-YXI)
 - [Installing Tools while Developing](https://github.com/dme722/ayx-blackbird/wiki/Installing-Tools-while-Developing)
-- [Different Types of Tools]()
+- [Different Types of Tools](https://github.com/dme722/ayx-blackbird/wiki/Different-Types-of-Tools)
 - [Class Descriptions]()
 - [Getting Optimal Performance]()
