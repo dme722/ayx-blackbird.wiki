@@ -1,4 +1,4 @@
-Welcome to the ayx-blackbird wiki!
+Welcome to the `ayx-blackbird` wiki!
 
 ![](https://nationalinterest.org/sites/default/files/styles/desktop__1260_/public/main_images/SR71.jpg?itok=v6Mm___V)
 
