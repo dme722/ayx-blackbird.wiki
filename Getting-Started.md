@@ -1,1 +1,47 @@
-- TODO
+## Introduction
+
+So you want to get started using `ayx-blackbird`? Congrats! :+1::tada: You've taken the first step towards making awesome plugins for Alteryx Designer.
+
+This package is designed to make the process of building tools easy. In particular, this package is focused on building the infrastructure and backend Python code for an Alteryx Designer Python SDK tool. 
+
+## Creating the environment to work in
+
+To get started, install [Miniconda3](https://docs.conda.io/en/latest/miniconda.html) for your system. Once that is done, open an `Anaconda Prompt` and create a new virtual environment:
+
+`conda create -n blackbird python=3.6.8`
+
+Then you can activate it:
+
+`conda activate blackbird`
+
+If you are unfamiliar with Anaconda/Miniconda, check out their [docs](https://docs.anaconda.com/anaconda/user-guide/getting-started/).
+
+## Install ayx-blackbird
+
+Next you'll install `ayx-blackbird`: 
+
+`pip install ayx_blackbird`
+
+## Create your first tool
+
+Great! Now you at the command line, navigate to the directory where you'd like to keep the tools that you create. 
+Once there, you can start interacting with the `ayx_blackbird` CLI interface. The tool we'll be creating in this tutorial is a simple single input anchor, single output anchor passthrough tool (it doesn't do anything! just passes data through).
+
+To do this, run:
+`python -m ayx_blackbird create-ayx-plugin --name MyPassthrough`
+
+This will create a `tools` directory, and a `MyPassthrough` directory within that. Additionally, you'll see that all the infrastructure for a tool has been set up for you! We'll talk about these files later.  
+
+## Package your first tool
+
+Now that we have a tools directory set up, we can package it and install our tool into Alteryx Designer!
+
+To package, run the following at the command prompt:
+
+`python -m ayx_blackbird create-yxi`
+
+This command packages our tools into a Alteryx Tools Installer file, or .YXI. 
+
+## Install and run your first tool
+
+You should now see a file called `package.yxi` in the folder that you are working in. Double click that file and you will be prompted by Alteryx Designer to install the tools. Proceed with install, and try them out!
