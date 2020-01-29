@@ -2,7 +2,7 @@
 
 So you want to get started using `ayx-blackbird`? Congrats! :+1::tada: You've taken the first step towards making awesome plugins for Alteryx Designer.
 
-This package is designed to make the process of building tools easy. In particular, this package is focused on building the infrastructure and backend Python code for an Alteryx Designer Python SDK tool. 
+This package is designed to make the process of building tools easy. In particular, this package is focused on building the infrastructure and backend Python code for an Alteryx Designer Python SDK tool. If you're interested in learning about how to make the UI for a tool, or want to learn about other information regarding the Alteryx Designer SDK, please read [here](https://help.alteryx.com/developer/current/HTML/Overview.htm?tocpath=SDKs%7CBuild%20Custom%20Tools%7CHTML%20GUI%20SDK%7C_____0).
 
 ## Creating the environment to work in
 
