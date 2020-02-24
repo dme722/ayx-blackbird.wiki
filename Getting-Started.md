@@ -49,12 +49,12 @@ You should now see a file called `package.yxi` in the folder that you are workin
 
 ## Walkthrough of a tool
 
-# Create an `Optional` tool
+### Create an `Optional` tool
 This time, we're going to create a new tool with type `optional`. This tool contains lots of functionality to help us walk you through a large piece of `ayx-blackbird`'s functionality.
 
 `python -m ayx_blackbird create-ayx-plugin --tool_type=optional --name=MyOptional`
 
-# Walkthrough of the code
+### Walkthrough of the code
 Open the `main.py` file inside of the `tools/MyOptional` directory.
 
 TODO
