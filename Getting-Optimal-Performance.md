@@ -21,7 +21,7 @@ Likely, the right answer for your specific application is to use both the raw an
 
 ## Create a new `Passthrough` tool
 ```
-python -m ayx_blackbird create-ayx-plugin --tool_name=MyFastPassthrough
+ayx_blackbird create-ayx-plugin --tool_name=MyFastPassthrough
 ```
 
 
