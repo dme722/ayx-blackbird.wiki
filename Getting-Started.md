@@ -22,7 +22,8 @@ Next you'll install `ayx-blackbird`:
 
 `pip install ayx_blackbird`
 
-## Create your first tool
+## Your First Tool
+### Create your first tool
 
 Great! Now you at the command line, navigate to the directory where you'd like to keep the tools that you create. 
 Once there, you can start interacting with the `ayx_blackbird` CLI interface. The tool we'll be creating in this tutorial is a simple single input anchor, single output anchor passthrough tool (it doesn't do anything! just passes data through).
@@ -32,7 +33,7 @@ To do this, run:
 
 This will create a `tools` directory, and a `MyPassthrough` directory within that. Additionally, you'll see that all the infrastructure for a tool has been set up for you! We'll talk about these files later.  
 
-## Package your first tool
+### Package your first tool
 
 Now that we have a tools directory set up, we can package it and install our tool into Alteryx Designer!
 
@@ -42,6 +43,18 @@ To package, run the following at the command prompt:
 
 This command packages our tools into a Alteryx Tools Installer file, or .YXI. 
 
-## Install and run your first tool
+### Install and run your first tool
 
 You should now see a file called `package.yxi` in the folder that you are working in. Double click that file and you will be prompted by Alteryx Designer to install the tools. Proceed with install, and try them out!
+
+## Walkthrough of a tool
+
+# Create an `Optional` tool
+This time, we're going to create a new tool with type `optional`. This tool contains lots of functionality to help us walk you through a large piece of `ayx-blackbird`'s functionality.
+
+`python -m ayx_blackbird create-ayx-plugin --tool_type=optional --name=MyOptional`
+
+# Walkthrough of the code
+Open the `main.py` file inside of the `tools/MyOptional` directory.
+
+TODO
