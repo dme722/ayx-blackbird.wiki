@@ -55,3 +55,6 @@ Next, go to the `process_incoming_records` method and replace the contents with:
 ```
 
 We are now pushing raw records straight out of our tool wihout ever doing the records --> dataframe --> records conversion, which saves us lots of CPU cycles!
+
+## Update the tool to add a new column
+TODO
