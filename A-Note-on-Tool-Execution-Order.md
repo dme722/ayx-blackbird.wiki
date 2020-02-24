@@ -12,8 +12,9 @@ So what's the execution order of plugin code?
 1. Your plugin is built through it's constructor (`__init__`)
 2. Your plugin is initialized (`initialize_plugin`)
 3. This is where it gets complicated: 
-    - If your tool has incoming connections: 
-            - `initialize_connection` is called for the first one. What's the first one? It depends on what order they were connected by the Alteryx Designer user.
-            - If it's not update only mode (i.e. the user hit `Run`), records are streamed to that connection.
-            - The next connection is initialized, and then its records are streamed (if not update only mode). So on and so forth
+    - If your tool has incoming connections:
+        * Hello world  
+        * `initialize_connection` is called for the first one. What's the first one? It depends on what order they were connected by the Alteryx Designer user.
+         * If it's not update only mode (i.e. the user hit `Run`), records are streamed to that connection.
+         *The next connection is initialized, and then its records are streamed (if not update only mode). So on and so forth
     - `on_complete` is then called (regardless of whether you have connections or not).
