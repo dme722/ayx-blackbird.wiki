@@ -57,4 +57,16 @@ This time, we're going to create a new tool with type `optional`. This tool cont
 ### Walkthrough of the code
 Open the `main.py` file inside of the `tools/MyOptional` directory.
 
-TODO
+#### __init__
+
+#### tool_name
+
+#### record_batch_size
+
+#### initialize_plugin
+
+#### initialize_connection
+
+#### process_incoming_records
+
+#### on_complete
