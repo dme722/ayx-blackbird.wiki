@@ -18,4 +18,6 @@ One thing that is managed by default is the accumulation of records. By default,
 1. [ParsedRecordContainer](https://github.com/dme722/ayx-blackbird/blob/master/ayx_blackbird/records/parsed_record_container.py): A record container that automatically parses the fields given to it.
 2. [RawRecordContainer](https://github.com/dme722/ayx-blackbird/blob/master/ayx_blackbird/records/raw_record_container.py): A record container that stores raw records (optionally with a different schema than they were received with).
 
+Why is this important? The parsing/generation of records is a major bottleneck when writing new plugins for Alteryx Designer, so minimizing the amount of processing that you do is the key to making your tool fast.
 
+By default, `ayx-blackbird` uses a `ParsedRecordContainer` that parses all fields that come in. This is the **MOST EXPENSIVE OPERATION THERE IS**. The reason this is the default behavior is that this makes it substantially easier to quickly develop new tools (since you always have all the data that you want!). But, when preparing a tool for production, this is something that you will most likely need/want to change. 
