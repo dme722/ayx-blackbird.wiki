@@ -120,7 +120,7 @@ We can now push the data to the output anchor. The way we do this is by calling 
 
 The last thing we do is explicitly clear the connections aggregated records. Since we have finished processing these records, we don't want to hold onto them in memory any longer since this can lead to bugs/performance issues. **Don't forget to clear your records after you're done processing them!**
 
-#### on_complete
+#### `on_complete`
 This method is called after all record processing has completed for all input connections. It is the last method to be called in your class. 
 
 In the case of our `optional` tool, since the input is optional, all the stuff we just talked about in `process_incoming_records` may have never happened, since there may not be an incoming connection! So in this case, we must check if there are any incoming connections, and if there are not, generate some data to push to the output anchor in a very similar way to what we did in `process_incoming_records`. 
