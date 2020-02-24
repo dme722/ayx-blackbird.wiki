@@ -57,7 +57,7 @@ This time, we're going to create a new tool with type `optional`. This tool cont
 ### Walkthrough of the code
 Open the `main.py` file inside of the `tools/MyOptional` directory.
 
-#### __init__
+#### `__init__`
 The constructor for the plugin. 
 
 `ayx-blackbird` is based on [inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)). There is a `BasePlugin` class the your custom plugin will be derived from. This inheritance occurs in the class definition for this `AyxPlugin`:
@@ -75,13 +75,13 @@ After explicitly initializing the base class, we add several custom property's f
 
 `output_anchor`: Since the `optional` template comes with one input anchor by default, we can extract it and store it in this variable.
 
-#### tool_name
+#### `tool_name`
 This is the name of the tool we are building. It **MUST** match the name of the directory that contains your tool.
 
-#### record_batch_size
+#### `record_batch_size`
 This is the number of records that will be passed to the `process_incoming_records` function at a time. If you'd like to aggregate all of the records incoming before having `process_incoming_records` gets called, set this parameter to `None`. This should typically be used for development purposes only, as aggregating all records in memory before processing can cause major performance bottlenecks when large datasets are used. 
 
-#### initialize_plugin
+#### `initialize_plugin`
 This method is used to initialize your plugin. 
 
 A natural question might be, "why wouldn't I do all plugin initialization in the constructor?". 
@@ -92,14 +92,14 @@ The `self.workflow_config` object is worth noting at this point. This is an obje
 
 In the `optional` tools `initialize_plugin`, we log some information saying that the tool has been initialized and extract our anchors.
 
-#### initialize_connection
+#### `initialize_connection`
 This method is called when any connection on an input anchor gets initialized. 
 
 The connection which has been initialized is passed as a parameter to this method, and in the case of this tool, we are saving a copy of the incoming record info (or metadata) to use for our output anchor. 
 
 **NOTE:** The `connection.record_info` object is a raw Python SDK object. For more information on available methods, see [the Alteryx Python SDK Class Documentation](https://help.alteryx.com/developer/current/Python/use/ClassesOverview.htm?tocpath=SDKs%7CBuild%20Custom%20Tools%7CPython%20SDK%7CClasses%7C_____0).
 
-#### process_incoming_records
+#### `process_incoming_records`
 This method is called when enough records are received on a given connection to satisfy the `record_batch_size` criterion that was previously configured.
 
 In this method, you can operate on the incoming data and push it to your output anchors. 
