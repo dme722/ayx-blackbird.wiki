@@ -79,7 +79,7 @@ After explicitly initializing the base class, we add several custom property's f
 This is the name of the tool we are building. It **MUST** match the name of the directory that contains your tool.
 
 #### `record_batch_size`
-This is the number of records that will be passed to the `process_incoming_records` function at a time. If you'd like to aggregate all of the records incoming before having `process_incoming_records` gets called, set this parameter to `None`. This should typically be used for development purposes only, as aggregating all records in memory before processing can cause major performance bottlenecks when large datasets are used. 
+This is the number of records that will be passed to the `on_incoming_records` function at a time. If you'd like to aggregate all of the records incoming before having `on_incoming_records` gets called, set this parameter to `None`. This should typically be used for development purposes only, as aggregating all records in memory before processing can cause major performance bottlenecks when large datasets are used. 
 
 #### `initialize_plugin`
 This method is used to initialize your plugin. 
@@ -99,7 +99,7 @@ The connection which has been initialized is passed as a parameter to this metho
 
 **NOTE:** The `connection.record_info` object is a raw Python SDK object. For more information on available methods, see [the Alteryx Python SDK Class Documentation](https://help.alteryx.com/developer/current/Python/use/ClassesOverview.htm?tocpath=SDKs%7CBuild%20Custom%20Tools%7CPython%20SDK%7CClasses%7C_____0).
 
-#### `process_incoming_records`
+#### `on_incoming_records`
 This method is called when enough records are received on a given connection to satisfy the `record_batch_size` criterion that was previously configured.
 
 In this method, you can operate on the incoming data and push it to your output anchors. 
@@ -123,6 +123,6 @@ The last thing we do is explicitly clear the connections aggregated records. Sin
 #### `on_complete`
 This method is called after all record processing has completed for all input connections. It is the last method to be called in your class. 
 
-In the case of our `optional` tool, since the input is optional, all the stuff we just talked about in `process_incoming_records` may have never happened, since there may not be an incoming connection! So in this case, we must check if there are any incoming connections, and if there are not, generate some data to push to the output anchor in a very similar way to what we did in `process_incoming_records`. 
+In the case of our `optional` tool, since the input is optional, all the stuff we just talked about in `on_incoming_records` may have never happened, since there may not be an incoming connection! So in this case, we must check if there are any incoming connections, and if there are not, generate some data to push to the output anchor in a very similar way to what we did in `on_incoming_records`. 
 
 We wrap up with a log that we have completed all processing of records.
