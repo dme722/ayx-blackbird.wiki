@@ -45,9 +45,9 @@ connection.add_record_container(RawRecordContainer(connection.record_info))
 
 This configures our connection to use a RawRecordContainer that stores the records with the same metadata schema that they were received with. 
 
-Next, go to the `process_incoming_records` method and replace the contents with:
+Next, go to the `on_incoming_records` method and replace the contents with:
 ```
-    def process_incoming_records(self, connection: ConnectionInterface) -> None:
+    def on_incoming_records(self, connection: ConnectionInterface) -> None:
         """Process records in batches."""
         self.output_anchor.push_records(connection.record_containers[0].records)
 
