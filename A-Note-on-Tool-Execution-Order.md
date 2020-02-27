@@ -15,6 +15,6 @@ So what's the execution order of plugin code?
     - If your tool has incoming connections:
         * `initialize_connection` is called for the first one. What's the first one? It depends on what order they were connected by the Alteryx Designer user.
         * If it's not update only mode (i.e. the user hit `Run`), records are streamed to that connection. 
-        * When enough records are buffered, `on_incomming_records` gets called with the connection of interest as the parameter.
+        * When enough records are buffered, `on_incoming_records` gets called with the connection of interest as the parameter.
         * The next connection is initialized, and then its records are streamed (if not update only mode). So on and so forth
     - `on_complete` is then called (regardless of whether you have connections or not).
